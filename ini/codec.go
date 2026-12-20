@@ -40,7 +40,7 @@ func (c Codec) Encode(v map[string]any) ([]byte, error) {
 
 		lastSep := strings.LastIndex(key, c.keyDelimiter())
 		if lastSep != -1 {
-			sectionName = key[:(lastSep)]
+			sectionName = key[:lastSep]
 			keyName = key[(lastSep + 1):]
 		}
 

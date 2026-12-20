@@ -1,29 +1,18 @@
+version: "2"
+
 run:
     timeout: 5m
 
-linters-settings:
-    gci:
-        sections:
-            - standard
-            - default
-            - prefix(github.com/go-viper/encoding)
-    goimports:
-        local-prefixes: github.com/go-viper/encoding
-
 linters:
-    disable-all: true
+    default: none
     enable:
         - bodyclose
         - dogsled
         - dupl
         - durationcheck
         - exhaustive
-        - gci
         - gocritic
         - godot
-        - gofmt
-        - gofumpt
-        - goimports
         - gomoddirectives
         - goprintffuncname
         - govet
@@ -41,11 +30,42 @@ linters:
         - rowserrcheck
         - sqlclosecheck
         - staticcheck
-        - stylecheck
         - tparallel
-        - typecheck
         - unconvert
         - unparam
         - unused
         - wastedassign
         - whitespace
+    exclusions:
+        generated: lax
+        presets:
+            - comments
+            - common-false-positives
+            - legacy
+            - std-error-handling
+        paths:
+            - third_party$
+            - builtin$
+            - examples$
+
+formatters:
+    enable:
+        - gci
+        - gofmt
+        - gofumpt
+        - goimports
+    settings:
+        gci:
+            sections:
+                - standard
+                - default
+                - prefix(github.com/go-viper/encoding)
+        goimports:
+            local-prefixes:
+                - github.com/go-viper/encoding
+    exclusions:
+        generated: lax
+        paths:
+            - third_party$
+            - builtin$
+            - examples$

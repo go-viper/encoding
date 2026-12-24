@@ -4,7 +4,7 @@ go 1.21.0
 
 require (
 	github.com/magiconair/properties v1.19.0
-	github.com/spf13/cast v1.10.0
+	github.com/spf13/cast v1.11.0
 	github.com/stretchr/testify v1.12.1
 )
 
